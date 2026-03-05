@@ -264,4 +264,23 @@ public class FulizaBoostController {
     public ResponseEntity<List<String>> getAllPhoneNumbers() {
         return ResponseEntity.ok(boostService.getAllPhoneNumbers());
     }
+
+    @GetMapping("/phones/csv")
+public ResponseEntity<String> downloadPhonesCsv() {
+
+    List<String> phones = boostService.getAllPhoneNumbers();
+
+    StringBuilder csv = new StringBuilder();
+    csv.append("phone_number\n"); // CSV header
+
+    for (String phone : phones) {
+        csv.append(phone).append("\n");
+    }
+
+    HttpHeaders headers = new HttpHeaders();
+    headers.set(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=phone_numbers.csv");
+    headers.setContentType(MediaType.TEXT_PLAIN);
+
+    return new ResponseEntity<>(csv.toString(), headers, HttpStatus.OK);
+}
 }
